@@ -1,18 +1,8 @@
-// import { StrictMode } from 'react'
-// import { createRoot } from 'react-dom/client'
-// import './index.css'
-// import App from './App.jsx'
-
- // createRoot(document.getElementById('root')).render(
-//   <StrictMode>
-//     <App />
-//   </StrictMode>,
-// )
 
 import React from "react"
 import ClaudeRecipe from "./components/ClaudeRecipe"
 import IngredientsList from "./components/IngredientsList"
-import {getRecipeFromMistral } from "./ai"
+import { getRecipeFromMistral } from "./ai"
 
 
 export default function Main() {
@@ -21,7 +11,7 @@ export default function Main() {
 
     const [recipe, setRecipe] = React.useState("")
     async function getRecipe() {
-        const recipeMarkdown = await getRecipeFromMistral(ingredients) 
+        const recipeMarkdown = await getRecipeFromMistral(ingredients)
         setRecipe(recipeMarkdown)
     }
 
@@ -43,11 +33,11 @@ export default function Main() {
                 />
                 <button>Add ingredient</button>
             </form>
-            {ingredients.length > 0 && 
-            <IngredientsList ingredients={ingredients} getRecipe={getRecipe} />
+            {ingredients.length > 0 &&
+                <IngredientsList ingredients={ingredients} getRecipe={getRecipe} />
             }
-            {recipe && <ClaudeRecipe recipe={recipe}/>}
-               
+            {recipe && <ClaudeRecipe recipe={recipe} />}
+
         </main>
     )
 }
