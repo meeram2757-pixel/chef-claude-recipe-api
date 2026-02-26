@@ -4,8 +4,12 @@ const SYSTEM_PROMPT = `
 You are an assistant that receives a list of ingredients
 and suggests a recipe. Format the response in markdown.
 `
+// const hf = new HfInference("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")
 
+// const hf = new HfInference(import.meta.env.VITE_HF_ACCESS_TOKEN)
+// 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
 const hf = new HfInference(import.meta.env.VITE_HF_ACCESS_TOKEN)
+
 export async function getRecipeFromMistral(ingredientsArr) {
     const ingredientsString = ingredientsArr.join(", ")
 
