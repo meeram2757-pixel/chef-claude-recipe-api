@@ -16,7 +16,10 @@ export async function getRecipeFromMistral(ingredientsArr) {
     try {
         const response = await hf.chatCompletion({
             // model: "mistralai/Mixtral-8x7B-Instruct-v0.1",
-            model: "mistralai/Mistral-7B-Instruct-v0.2",
+            // model: "mistralai/Mistral-7B-Instruct-v0.2",
+            // model: "mistralai/Mistral-7B-Instruct-v0.3",
+            // model: "HuggingFaceH4/zephyr-7b-beta",
+            model: "meta-llama/Llama-3.2-3B-Instruct",
             messages: [
                 { role: "system", content: SYSTEM_PROMPT },
                 {
